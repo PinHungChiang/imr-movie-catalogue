@@ -1,0 +1,38 @@
+/*
+ * Pin Hung Chiang | November 29, 2026
+ * This stylesheet presents IMR's catalogue on desktop and mobile screens.
+ * It takes the navigation, catalogue rows and footer as its styling inputs.
+ * It adjusts spacing and type sizes to fit the available viewport.
+ * Its output keeps film titles, casts and years readable at each width.
+ */
+:root { color-scheme: light; --ink: #22251e; --paper: #faf8ef; --accent: #a53823; --rule: #c9c7b9; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+nav, main, .foot { width: min(100% - 40px, 1040px); margin-inline: auto; }
+header { border-bottom: 1px solid var(--ink); }
+nav, .links, .foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+nav { min-height: 72px; }
+.brand { font: bold 32px Georgia, serif; letter-spacing: -2px; text-decoration: none; }
+.brand span { font: 12px Arial, sans-serif; vertical-align: top; margin-left: 3px; }
+.brand span, h1 span { color: var(--accent); }
+a { color: inherit; text-underline-offset: 4px; }
+.links a { font-size: 14px; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; left: 8px; top: -100px; background: white; padding: 10px; }
+.skip:focus { top: 8px; }
+/* Film titles and casts share a flexible column while years align on the right. */
+main { flex: 1; padding-block: clamp(44px, 8vw, 90px); }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; margin: 0; }
+h1 { font-size: clamp(46px, 8vw, 92px); letter-spacing: -.055em; line-height: 1.05; }
+.count, .year, .cast b { font: 13px/1.5 monospace; }
+.count { color: var(--accent); margin: 16px 0 28px; }
+.films { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.films li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+h2 { font-size: clamp(24px, 3.5vw, 39px); overflow-wrap: anywhere; }
+.cast { margin: 8px 0 0; line-height: 1.6; overflow-wrap: anywhere; }
+.cast b { color: #595b4e; margin-right: 6px; }
+.year { border: 1px solid var(--rule); padding: 2px 7px; }
+footer { background: var(--ink); color: var(--paper); }
+.foot { padding-block: 26px; flex-wrap: wrap; font-size: 14px; gap: 10px; }
+footer a:hover { color: white; }
