@@ -17,7 +17,7 @@ export default function Layout({ children }) {
         {/* Static navigation links target sections available on the catalogue page. */}
         <header><nav aria-label="Main navigation">
           <a className="brand" href="/" aria-label="IMR home">IMR<span>■</span></a>
-          <div className="links"><a href="/#catalogue">Catalogue</a><a href="/#contact">Contact</a></div>
+          <div className="links"><a href="/#catalogue">Catalogue</a><a href="/#contact">Contact</a><a href="/login">Admin login</a></div>
         </nav></header>
         {children}
         <footer id="contact"><div className="foot">
