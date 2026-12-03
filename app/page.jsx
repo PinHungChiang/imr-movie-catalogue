@@ -6,6 +6,9 @@
  * It outputs a responsive list and handles empty and unavailable catalogues.
  */
 import { readMovies } from "../lib/movies.mjs";
+import { getAdminIds } from "../lib/admin-ids.mjs";
+import AdminPanel from "./login/AdminPanel";
+import "./login/admin.css";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +41,9 @@ export default async function Catalogue() {
           )}
         </>
       )}
-    </section></main>
+    </section>
+      {/* Only an authenticated, approved administrator sees these controls. */}
+      <AdminPanel adminIds={getAdminIds()} catalogue />
+    </main>
   );
 }
