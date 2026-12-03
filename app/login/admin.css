@@ -1,0 +1,61 @@
+/**
+ * Ahamid Adam | December 3, 2026
+ * This stylesheet formats the catalogue administration controls.
+ * It uses the existing site colours and the editor form classes.
+ * It groups field labels with inputs and spaces the row actions.
+ * It presents a readable form and movie management list.
+ */
+
+/* Form layout and inputs */
+.adminForm {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.adminForm label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.adminForm input,
+.adminForm textarea {
+  font: inherit;
+  padding: 0.65rem;
+  border: 1px solid var(--rule);
+}
+
+/* Action buttons and movie rows */
+.admin button {
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin button:disabled {
+  opacity: 0.6;
+}
+
+.admin button + button {
+  margin-left: 0.4rem;
+}
+
+.adminMovies {
+  list-style: none;
+  margin: 1rem 0 2rem;
+  padding: 0;
+}
+
+.adminMovies li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.adminMovies span {
+  display: inline-flex;
+  margin: 0.25rem;
+}
