@@ -1,14 +1,26 @@
-# IMR movie catalogue — Pin Hung Chiang
-Next.js App Router contribution for the Internet Movies Rental Company assignment.
+# IMR movie catalogue
+Next.js App Router project for the Internet Movies Rental Company assignment.
 
 ## Run locally
-Use Node 22 LTS or newer. Run `npm ci`, copy `.env.example` to `.env.local`, then run `npm run dev` and open http://localhost:3000. With the example settings, the page explicitly labels its four sample records.
+Use Node 22 LTS. Run `npm ci`, copy `.env.example` to `.env.local`, then run `npm run dev` and open http://localhost:3000. With the example settings, the public page explicitly labels its four sample records.
 
 ## Connect the team database
-Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in the environment and restart. A legacy public anon key is also supported via NEXT_PUBLIC_SUPABASE_ANON_KEY. Use only the public key. The page reads public.movies through the Supabase REST API and expects id (unique), title (text), actors (text[]) and release_year (integer). The database teammate must allow the anon role to SELECT catalogue rows under RLS for this public listing. Admin writes and login belong to the team's other modules. Live read failures show a retry link. The footer uses a fictional company email for the assignment.
+Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to the team project's public settings. A legacy public anon key is also supported. Set IMR_PREVIEW=false for the live catalogue. Set IMR_ADMIN_UIDS to the comma-separated Supabase Auth user IDs approved by the database administrator. These IDs must match the database RLS policies. Do not commit .env.local or service-role keys.
 
-## Integrate and deploy
-If the team already has an App Router project, copy lib/movies.mjs and merge app/page.jsx, app/layout.jsx and app/style.css into the existing app (under src/ if applicable). Keep the team's auth providers and admin routes. After a successful movie mutation, refresh the catalogue route with router.refresh() or navigate back to it. In standalone mode run npm run build and npm start. Set both public Supabase variables on the deployment host and leave IMR_PREVIEW unset there.
+The catalogue reads public.movies and expects id (unique), title (text), actors (text[]) and release_year (integer). RLS must allow anonymous SELECT for the public listing and restrict insert, update and delete to approved admin accounts. The client-side editor visibility check is not a substitute for RLS.
+
+## Test and build
+- `npm test` runs the movie validation tests.
+- `npm run build` builds the Next.js production application.
+- `npm start` runs the production build.
+
+## Deploy
+Import the GitHub repository into a Next.js-compatible deployment host (e.g. Vercel), select main and configure the four environment variables from .env.example with the live values above. Configure the deployed URL and any required authentication redirect URLs in the team Supabase project's Auth settings. Never add account passwords to the repository.
 
 ## Acceptance check
-Open the catalogue at a desktop and phone width. Check the title, full cast, and release year of a known database row. Use the navigation and contact links with a keyboard. Once the admin module is merged, add, edit and delete a test film and reload the list after each operation.
+Open the catalogue at desktop and phone widths. Check the title, full cast and release year of a known database row. Verify login and sign-out, verify non-admin users cannot modify movies, and use an approved admin account to add, edit, search and delete a test movie. Confirm public catalogue changes after each operation. Check duplicate title/year and invalid input handling. Record actual results before submission.
+
+## Team contributions
+- Pin Hung Chiang: public catalogue, layout, styling, Supabase read integration.
+- Ahamid Adam: Supabase client, admin login and movie editor.
+- Habin Park: movie search, duplicate detection, validation improvements and automated tests.
